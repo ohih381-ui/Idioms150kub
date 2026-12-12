@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idioms Set 1 — Flashcard & Quiz</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #111827;
+      --primary-text: #ffffff;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    button.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .stats strong {
+      color: var(--text);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .idiom-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 6px 0 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .idiom-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.96rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .choice-key {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 20px;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .choice-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .feedback-status {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .example-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.35);
+      font-size: 0.93rem;
+    }
+
+    .example-en {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .example-th {
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-card {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .wrong-list {
+      margin-top: 24px;
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .wrong-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .wrong-item strong {
+      font-size: 1rem;
+    }
+
+    .wrong-item .th {
+      color: #334155;
+      font-size: 0.92rem;
+    }
+
+    .wrong-item .ex {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .idiom-title {
+        font-size: 1.38rem;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Idioms Set 1 — Flashcards</h1>
+        <p>เลือกคำแปลให้ครบทุกข้อ เก็บคำที่ตอบผิดไว้ทวน พร้อมตัวอย่างประโยค</p>
+      </div>
+      <div class="top-actions">
+        <button id="reviewWrongBtn" class="warn">ทวนคำที่ตอบผิด (0)</button>
+        <button id="resetAllBtn">เริ่มใหม่ทั้งหมด</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <select id="categorySelect" aria-label="เลือกหมวดหมู่">
+        <option value="ALL">ทุกหมวด (150 สำนวน)</option>
+      </select>
+      <div class="stats">
+        <span>ข้อที่: <strong id="qIndexText">0/0</strong></span>
+        <span>ถูก: <strong id="correctCountText">0</strong></span>
+        <span>ผิดในรอบนี้: <strong id="wrongRoundText">0</strong></span>
+        <span>ค้างทวนทั้งหมด: <strong id="savedWrongText">0</strong></span>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main id="appArea"></main>
+  </div>
+
+  <script>
+    const IDIOMS_DATA = [
+      // 1. Everyday Conversation
+      { id: 1, cat: "1. Everyday Conversation – ทั่วไป", en: "A piece of cake", th: "ง่ายมาก", exEn: "The English grammar quiz was a piece of cake for her.", exTh: "ควิซไวยากรณ์ภาษาอังกฤษง่ายมากสำหรับเธอ" },
+      { id: 2, cat: "1. Everyday Conversation – ทั่วไป", en: "Break the ice", th: "ทำลายความเงียบ สร้างความคุ้นเคย", exEn: "He told a lighthearted joke to break the ice at the meeting.", exTh: "เขาเล่าเรื่องตลกเบาสมองเพื่อทำลายความเงียบในที่ประชุม" },
+      { id: 3, cat: "1. Everyday Conversation – ทั่วไป", en: "It's up to you.", th: "แล้วแต่คุณ", exEn: "We can have noodles or fried rice for lunch—it's up to you.", exTh: "เราจะกินก๋วยเตี๋ยวหรือข้าวผัดเป็นมื้อเที่ยงก็ได้ แล้วแต่คุณเลย" },
+      { id: 4, cat: "1. Everyday Conversation – ทั่วไป", en: "Suit yourself.", th: "ตามใจคุณ", exEn: "If you don't want to join the trip, suit yourself.", exTh: "ถ้าคุณไม่อยากร่วมทริปด้วยก็ตามใจคุณ" },
+      { id: 5, cat: "1. Everyday Conversation – ทั่วไป", en: "Be my guest.", th: "เชิญตามสบาย", exEn: "May I borrow your pen? — Sure, be my guest.", exTh: "ขอยืมปากกาหน่อยได้ไหม — ได้เลย เชิญตามสบาย" },
+      { id: 6, cat: "1. Everyday Conversation – ทั่วไป", en: "Give me a break.", th: "พอเถอะ / ขอพักบ้าง", exEn: "Give me a break! I've been studying for four hours straight.", exTh: "พอเถอะ / ขอพักบ้าง! ฉันอ่านหนังสือติดต่อกันสี่ชั่วโมงแล้ว" },
+      { id: 7, cat: "1. Everyday Conversation – ทั่วไป", en: "Take your time.", th: "ไม่ต้องรีบร้อน", exEn: "There's no rush to finish the draft; take your time.", exTh: "ไม่ต้องรีบทำร่างให้เสร็จ ค่อย ๆ ทำไป" },
+      { id: 8, cat: "1. Everyday Conversation – ทั่วไป", en: "Make yourself at home.", th: "ทำตัวตามสบายเหมือนอยู่บ้าน", exEn: "Please sit down and make yourself at home while I get some water.", exTh: "เชิญนั่งและทำตัวตามสบายเหมือนอยู่บ้านนะ เดี๋ยวฉันไปเอาน้ำมาให้" },
+      { id: 9, cat: "1. Everyday Conversation – ทั่วไป", en: "Long time no see.", th: "ไม่ได้เจอกันนานเลย", exEn: "Hey, long time no see! How have you been?", exTh: "เฮ้ ไม่ได้เจอกันนานเลย เป็นยังไงบ้าง" },
+      { id: 10, cat: "1. Everyday Conversation – ทั่วไป", en: "So far, so good.", th: "จนถึงตอนนี้ทุกอย่างเป็นไปด้วยดี", exEn: "How is the new schedule going? — So far, so good.", exTh: "ตารางเวลาใหม่เป็นยังไงบ้าง — จนถึงตอนนี้ทุกอย่างเป็นไปด้วยดี" },
+      { id: 11, cat: "1. Everyday Conversation – ทั่วไป", en: "Hang in there.", th: "อดทนไว้ อย่าเพิ่งยอมแพ้", exEn: "Exam week is tough, but hang in there—you're almost done.", exTh: "สัปดาห์สอบมันหนัก แต่อดทนไว้ เดี๋ยวก็ใกล้เสร็จแล้ว" },
+      { id: 12, cat: "1. Everyday Conversation – ทั่วไป", en: "Take it easy.", th: "ใจเย็น ๆ / พักผ่อนบ้าง", exEn: "Take it easy this weekend and get plenty of sleep.", exTh: "สุดสัปดาห์นี้ทำตัวสบาย ๆ ใจเย็น ๆ แล้วนอนพักให้เต็มที่นะ" },
+      { id: 13, cat: "1. Everyday Conversation – ทั่วไป", en: "Keep in touch.", th: "ติดต่อกันไว้นะ", exEn: "Don't forget to text me when you get home—let's keep in touch.", exTh: "อย่าลืมส่งข้อความมาบอกตอนถึงบ้านนะ ติดต่อกันไว้นะ" },
+      { id: 14, cat: "1. Everyday Conversation – ทั่วไป", en: "Count me in.", th: "ฉันขอร่วมด้วย", exEn: "Are you joining the group review session? — Count me in!", exTh: "จะเข้าร่วมติวกลุ่มด้วยไหม — ฉันขอร่วมด้วย!" },
+      { id: 15, cat: "1. Everyday Conversation – ทั่วไป", en: "Count me out.", th: "ฉันขอไม่เข้าร่วม", exEn: "I have to finish my project tonight, so count me out.", exTh: "คืนนี้ฉันต้องทำงานโปรเจกต์ให้เสร็จ งั้นฉันขอไม่เข้าร่วม" },
+
+      // 2. Feelings and Emotions
+      { id: 16, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be on cloud nine", th: "มีความสุขมาก", exEn: "She was on cloud nine after winning first prize.", exTh: "เธอมีความสุขมากหลังจากคว้ารางวัลที่หนึ่ง" },
+      { id: 17, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be over the moon", th: "ดีใจอย่างที่สุด", exEn: "He was over the moon when he got accepted into the program.", exTh: "เขาดีใจอย่างที่สุดเมื่อได้รับคัดเลือกเข้าโครงการ" },
+      { id: 18, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be down in the dumps", th: "รู้สึกเศร้า หดหู่", exEn: "He's been down in the dumps since the match was canceled.", exTh: "เขารู้สึกเศร้าหดหู่ตั้งแต่การแข่งขันถูกยกเลิก" },
+      { id: 19, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Feel blue", th: "รู้สึกเศร้า", exEn: "Rainy days always make me feel a little blue.", exTh: "วันฝนตกมักทำให้ฉันรู้สึกเศร้าเล็กน้อยเสมอ" },
+      { id: 20, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Have butterflies in one's stomach", th: "รู้สึกประหม่า ตื่นเต้น", exEn: "I always have butterflies in my stomach before giving a speech.", exTh: "ฉันมักจะรู้สึกประหม่าตื่นเต้นก่อนขึ้นพูดเสมอ" },
+      { id: 21, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Get cold feet", th: "เกิดความกลัวจนไม่กล้าทำ", exEn: "He almost got cold feet right before going on stage.", exTh: "เขาเกือบจะเกิดความกลัวจนไม่กล้าทำก่อนขึ้นเวทีพอดี" },
+      { id: 22, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be on edge", th: "รู้สึกกังวล กระวนกระวาย", exEn: "Everyone was on edge waiting for the test results.", exTh: "ทุกคนรู้สึกกังวลกระวนกระวายขณะรอผลสอบ" },
+      { id: 23, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Lose one's temper", th: "ควบคุมอารมณ์โกรธไม่ได้", exEn: "Try not to lose your temper even when things go wrong.", exTh: "พยายามอย่าควบคุมอารมณ์โกรธไม่ได้แม้เรื่องจะผิดพลาด" },
+      { id: 24, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Blow one's top", th: "โกรธจัด", exEn: "The coach blew his top when the team arrived late.", exTh: "โค้ชโกรธจัดเมื่อทีมมาถึงสาย" },
+      { id: 25, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Drive someone up the wall", th: "ทำให้ใครบางคนรำคาญมาก", exEn: "Tapping a pen loudly can drive people up the wall.", exTh: "การเคาะปากกาเสียงดังสามารถทำให้คนอื่นรำคาญมากได้" },
+      { id: 26, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be fed up with", th: "เบื่อหน่ายจนทนไม่ไหว", exEn: "I'm fed up with constant internet disconnections.", exTh: "ฉันเบื่อหน่ายจนทนไม่ไหวกับเน็ตหลุดบ่อย ๆ แล้ว" },
+      { id: 27, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Get on someone's nerves", th: "ทำให้ใครบางคนหงุดหงิด", exEn: "Interrupting people mid-sentence really gets on my nerves.", exTh: "การพูดแทรกกลางประโยคทำให้ฉันหงุดหงิดจริง ๆ" },
+      { id: 28, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Be sick and tired of", th: "เบื่อหน่ายอย่างมาก", exEn: "We are sick and tired of waiting in long lines.", exTh: "พวกเราเบื่อหน่ายอย่างมากกับการยืนรอต่อแถวยาว ๆ" },
+      { id: 29, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Have a change of heart", th: "เปลี่ยนใจหรือเปลี่ยนความรู้สึก", exEn: "She had a change of heart and decided to stay.", exTh: "เธอเปลี่ยนใจและตัดสินใจอยู่ต่อ" },
+      { id: 30, cat: "2. Feelings and Emotions – ความรู้สึกและอารมณ์", en: "Cry over spilt milk", th: "เสียใจกับสิ่งที่แก้ไขไม่ได้แล้ว", exEn: "The mistake already happened; there's no use crying over spilt milk.", exTh: "ความผิดพลาดเกิดขึ้นไปแล้ว เสียใจกับสิ่งที่แก้ไขไม่ได้ไปก็ไม่มีประโยชน์" },
+
+      // 3. Success, Effort and Education
+      { id: 31, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Hit the books", th: "ตั้งใจอ่านหนังสือ", exEn: "I need to hit the books tonight because tomorrow's quiz is hard.", exTh: "คืนนี้ฉันต้องตั้งใจอ่านหนังสือเพราะควิซพรุ่งนี้ยาก" },
+      { id: 32, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Burn the midnight oil", th: "อ่านหนังสือหรือทำงานจนดึก", exEn: "They burned the midnight oil to finish the science report.", exTh: "พวกเขาอ่านหนังสือหรือทำงานจนดึกเพื่อทำรายงานวิทย์ให้เสร็จ" },
+      { id: 33, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Learn the ropes", th: "เรียนรู้วิธีการทำงาน", exEn: "It takes a few weeks to learn the ropes in a new role.", exTh: "ต้องใช้เวลาไม่กี่สัปดาห์ในการเรียนรู้วิธีการทำงานในหน้าที่ใหม่" },
+      { id: 34, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Pass with flying colours", th: "สอบผ่านด้วยผลคะแนนดีเยี่ยม", exEn: "She practiced every day and passed the exam with flying colours.", exTh: "เธอฝึกซ้อมทุกวันและสอบผ่านด้วยผลคะแนนดีเยี่ยม" },
+      { id: 35, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Go the extra mile", th: "พยายามมากกว่าที่คาดหวัง", exEn: "Great students always go the extra mile to check their work.", exTh: "นักเรียนที่เก่งมักพยายามมากกว่าที่คาดหวังเพื่อตรวจทานงานของตน" },
+      { id: 36, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Give it one's best shot", th: "พยายามอย่างเต็มความสามารถ", exEn: "Even if the problem looks tough, give it your best shot.", exTh: "แม้โจทย์จะดูยาก ก็จงพยายามอย่างเต็มความสามารถ" },
+      { id: 37, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Go back to square one", th: "กลับไปเริ่มต้นใหม่", exEn: "The file corrupted, so we had to go back to square one.", exTh: "ไฟล์เสีย ทำให้เราต้องกลับไปเริ่มต้นใหม่" },
+      { id: 38, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Back to the drawing board", th: "กลับไปวางแผนใหม่", exEn: "The first prototype didn't work, so it's back to the drawing board.", exTh: "ต้นแบบแรกใช้ไม่ได้ผล เลยต้องกลับไปวางแผนใหม่" },
+      { id: 39, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Get the hang of something", th: "เริ่มเข้าใจวิธีทำบางสิ่ง", exEn: "Once you practice a bit, you'll get the hang of it.", exTh: "พอฝึกอีกหน่อย เดี๋ยวคุณก็จะเริ่มเข้าใจวิธีทำ" },
+      { id: 40, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Make the grade", th: "ทำได้ตามมาตรฐานที่กำหนด", exEn: "His score didn't quite make the grade for the scholarship.", exTh: "คะแนนของเขายังไม่ถึงขั้นทำได้ตามมาตรฐานที่กำหนดสำหรับทุนการศึกษา" },
+      { id: 41, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Rise to the occasion", th: "ทำได้ดีเมื่อเผชิญสถานการณ์ท้าทาย", exEn: "When the main speaker was delayed, she rose to the occasion.", exTh: "เมื่อวิทยากรหลักมาสาย เธอก็ทำได้ดีเมื่อเผชิญสถานการณ์ท้าทาย" },
+      { id: 42, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Pull one's weight", th: "รับผิดชอบงานในส่วนของตน", exEn: "For a group project to succeed, everyone must pull their weight.", exTh: "งานกลุ่มจะสำเร็จได้ ทุกคนต้องรับผิดชอบงานในส่วนของตน" },
+      { id: 43, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Learn something by heart", th: "ท่องจำจนขึ้นใจ", exEn: "He learned the key formulas by heart before the test.", exTh: "เขาท่องจำสูตรสำคัญจนขึ้นใจก่อนสอบ" },
+      { id: 44, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Think outside the box", th: "คิดนอกกรอบ", exEn: "Solving this puzzle requires you to think outside the box.", exTh: "การแก้ปริศนานี้ต้องอาศัยการคิดนอกกรอบ" },
+      { id: 45, cat: "3. Success, Effort and Education – ความสำเร็จ ความพยายาม และการเรียน", en: "Leave no stone unturned", th: "พยายามทุกวิถีทาง", exEn: "They left no stone unturned in searching for the missing notes.", exTh: "พวกเขาพยายามทุกวิถีทางในการตามหาโน้ตที่หายไป" },
+
+      // 4. Problems and Difficult Situations
+      { id: 46, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Be in hot water", th: "ตกอยู่ในสถานการณ์เดือดร้อน", exEn: "You'll be in hot water if you hand in the assignment late again.", exTh: "คุณจะตกอยู่ในสถานการณ์เดือดร้อนถ้าส่งงานสายอีก" },
+      { id: 47, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Be in a tight spot", th: "อยู่ในสถานการณ์ลำบาก", exEn: "We're in a tight spot because our battery is at 2%.", exTh: "เราอยู่ในสถานการณ์ลำบากเพราะแบตเหลือ 2%" },
+      { id: 48, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Be in the same boat", th: "ตกอยู่ในสถานการณ์เดียวกัน", exEn: "Don't worry—we're all in the same boat with this hard chapter.", exTh: "ไม่ต้องกังวล พวกเราทุกคนตกอยู่ในสถานการณ์เดียวกันกับบทที่ยากนี้" },
+      { id: 49, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Bite off more than one can chew", th: "รับภาระเกินความสามารถ", exEn: "Taking five clubs at once might mean biting off more than you can chew.", exTh: "การเข้าห้าชมรมพร้อมกันอาจหมายถึงรับภาระเกินความสามารถ" },
+      { id: 50, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Face the music", th: "ยอมรับผลจากการกระทำของตน", exEn: "He broke the rules and now has to face the music.", exTh: "เขาทำผิดกฎและตอนนี้ต้องยอมรับผลจากการกระทำของตน" },
+      { id: 51, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Bite the bullet", th: "ยอมเผชิญสิ่งที่ยากหรือไม่พึงประสงค์", exEn: "I hate public speaking, but I'll bite the bullet and present.", exTh: "ฉันเกลียดการพูดในที่สาธารณะ แต่จะยอมเผชิญสิ่งที่ยากและออกไปนำเสนอ" },
+      { id: 52, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Add fuel to the fire", th: "ทำให้สถานการณ์แย่ลง", exEn: "Arguing loudly only adds fuel to the fire.", exTh: "การเถียงกันเสียงดังมีแต่จะทำให้สถานการณ์แย่ลง" },
+      { id: 53, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Open a can of worms", th: "ก่อให้เกิดปัญหาซับซ้อนตามมา", exEn: "Changing that old rule might open a can of worms.", exTh: "การเปลี่ยนกฎเก่าอาจก่อให้เกิดปัญหาซับซ้อนตามมา" },
+      { id: 54, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Be at one's wit's end", th: "หมดหนทาง ไม่รู้จะทำอย่างไร", exEn: "She was at her wit's end trying to fix the bug.", exTh: "เธอหมดหนทางไม่รู้จะทำอย่างไรขณะพยายามแก้บั๊ก" },
+      { id: 55, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Be caught between a rock and a hard place", th: "อยู่ระหว่างสองทางเลือกที่ลำบาก", exEn: "I'm caught between a rock and a hard place choosing between two events.", exTh: "ฉันอยู่ระหว่างสองทางเลือกที่ลำบากในการเลือกระหว่างสองงาน" },
+      { id: 56, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "A blessing in disguise", th: "สิ่งที่ดูเหมือนร้ายแต่กลับส่งผลดี", exEn: "Missing the bus turned out to be a blessing in disguise.", exTh: "การตกรถเมล์กลับกลายเป็นสิ่งที่ดูเหมือนร้ายแต่กลับส่งผลดี" },
+      { id: 57, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "The last straw", th: "ฟางเส้นสุดท้ายที่ทำให้หมดความอดทน", exEn: "Another delay was the last straw for the team.", exTh: "ความล่าช้าอีกครั้งเป็นฟางเส้นสุดท้ายที่ทำให้ทีมหมดความอดทน" },
+      { id: 58, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Weather the storm", th: "ผ่านพ้นช่วงเวลาที่ยากลำบาก", exEn: "With teamwork, the company weathered the storm.", exTh: "ด้วยการทำงานเป็นทีม บริษัทก็ผ่านพ้นช่วงเวลาที่ยากลำบากมาได้" },
+      { id: 59, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Make a mountain out of a molehill", th: "ทำเรื่องเล็กให้เป็นเรื่องใหญ่", exEn: "It's just a minor typo—don't make a mountain out of a molehill.", exTh: "มันเป็นแค่คำผิดเล็กน้อย อย่าทำเรื่องเล็กให้เป็นเรื่องใหญ่เลย" },
+      { id: 60, cat: "4. Problems and Difficult Situations – ปัญหาและสถานการณ์ที่ยากลำบาก", en: "Cross that bridge when one comes to it", th: "ค่อยแก้ปัญหาเมื่อถึงเวลาที่ต้องเผชิญ", exEn: "We don't know if it will rain yet; let's cross that bridge when we come to it.", exTh: "เรายังไม่รู้ว่าจะฝนตกไหม ค่อยแก้ปัญหาเมื่อถึงเวลาที่ต้องเผชิญแล้วกัน" },
+
+      // 5. Communication and Opinions
+      { id: 61, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Beat around the bush", th: "พูดอ้อมค้อม ไม่เข้าประเด็น", exEn: "Stop beating around the bush and tell me what happened.", exTh: "เลิกพูดอ้อมค้อมไม่เข้าประเด็นแล้วบอกมาว่าเกิดอะไรขึ้น" },
+      { id: 62, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Get straight to the point", th: "พูดตรงประเด็น", exEn: "In a short summary, it's best to get straight to the point.", exTh: "ในบทสรุปสั้น ๆ ควรพูดตรงประเด็นจะดีที่สุด" },
+      { id: 63, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Speak one's mind", th: "พูดสิ่งที่คิดอย่างตรงไปตรงมา", exEn: "During the discussion, everyone felt free to speak their mind.", exTh: "ระหว่างการอภิปราย ทุกคนรู้สึกสบายใจที่จะพูดสิ่งที่คิดอย่างตรงไปตรงมา" },
+      { id: 64, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Hit the nail on the head", th: "พูดหรือวิเคราะห์ได้ตรงประเด็น", exEn: "Your explanation of the graph hit the nail on the head.", exTh: "คำอธิบายกราฟของคุณพูดหรือวิเคราะห์ได้ตรงประเด็นมาก" },
+      { id: 65, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Read between the lines", th: "เข้าใจความหมายที่แฝงอยู่", exEn: "If you read between the lines, you'll see he's hesitant.", exTh: "ถ้าลองเข้าใจความหมายที่แฝงอยู่ คุณจะเห็นว่าเขาลังเล" },
+      { id: 66, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Take something with a grain of salt", th: "ไม่เชื่อทั้งหมดในทันที", exEn: "Take online rumors with a grain of salt.", exTh: "ข่าวลือบนโลกออนไลน์ควรไม่เชื่อทั้งหมดในทันที" },
+      { id: 67, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "See eye to eye", th: "มีความคิดเห็นตรงกัน", exEn: "We don't always see eye to eye, but we respect each other.", exTh: "เราไม่ได้มีความคิดเห็นตรงกันเสมอไป แต่เราเคารพกัน" },
+      { id: 68, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Be on the same page", th: "มีความเข้าใจตรงกัน", exEn: "Let's review the checklist so everyone is on the same page.", exTh: "มาทบทวนเช็กลิสต์กันเพื่อที่ทุกคนจะมีความเข้าใจตรงกัน" },
+      { id: 69, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Get one's point across", th: "สื่อสารความคิดให้ผู้อื่นเข้าใจ", exEn: "Using simple examples helped her get her point across.", exTh: "การใช้ตัวอย่างง่าย ๆ ช่วยให้เธอสื่อสารความคิดให้ผู้อื่นเข้าใจ" },
+      { id: 70, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Put in a good word for someone", th: "พูดสนับสนุนหรือแนะนำใครบางคน", exEn: "Could you put in a good word for me with the club leader?", exTh: "ช่วยพูดสนับสนุนหรือแนะนำฉันกับหัวหน้าชมรมหน่อยได้ไหม" },
+      { id: 71, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Spill the beans", th: "เปิดเผยความลับ", exEn: "Who spilled the beans about the surprise event?", exTh: "ใครเป็นคนเปิดเผยความลับเรื่องงานเซอร์ไพรส์เนี่ย" },
+      { id: 72, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Let the cat out of the bag", th: "เผลอเปิดเผยความลับ", exEn: "He didn't mean to tell, but he let the cat out of the bag.", exTh: "เขาไม่ได้ตั้งใจจะบอก แต่เผลอเปิดเผยความลับออกไป" },
+      { id: 73, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Keep someone in the loop", th: "แจ้งข้อมูลให้ทราบอย่างต่อเนื่อง", exEn: "Please keep me in the loop whenever the schedule changes.", exTh: "ช่วยแจ้งข้อมูลให้ทราบอย่างต่อเนื่องด้วยนะเวลาตารางเปลี่ยน" },
+      { id: 74, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Hear something through the grapevine", th: "ได้ยินข่าวจากการบอกต่อ", exEn: "I heard through the grapevine that the room was changed.", exTh: "ฉันได้ยินข่าวจากการบอกต่อว่าห้องเรียนถูกเปลี่ยน" },
+      { id: 75, cat: "5. Communication and Opinions – การสื่อสารและการแสดงความคิดเห็น", en: "Put words into someone's mouth", th: "กล่าวอ้างว่าผู้อื่นพูดสิ่งที่ไม่ได้พูด", exEn: "I didn't say I quit—don't put words into my mouth.", exTh: "ฉันไม่ได้บอกว่าฉันลาออก อย่ากล่าวอ้างว่าผู้อื่นพูดสิ่งที่ไม่ได้พูด" },
+
+      // 6. Time and Frequency
+      { id: 76, cat: "6. Time and Frequency – เวลาและความถี่", en: "Once in a blue moon", th: "นาน ๆ ครั้ง", exEn: "We get snow here once in a blue moon.", exTh: "ที่นี่นาน ๆ ครั้งถึงจะมีหิมะตก" },
+      { id: 77, cat: "6. Time and Frequency – เวลาและความถี่", en: "From time to time", th: "เป็นครั้งคราว", exEn: "I visit the library from time to time to read.", exTh: "ฉันไปห้องสมุดเป็นครั้งคราวเพื่ออ่านหนังสือ" },
+      { id: 78, cat: "6. Time and Frequency – เวลาและความถี่", en: "Around the clock", th: "ตลอด 24 ชั่วโมง", exEn: "The emergency hotline operates around the clock.", exTh: "สายด่วนฉุกเฉินเปิดให้บริการตลอด 24 ชั่วโมง" },
+      { id: 79, cat: "6. Time and Frequency – เวลาและความถี่", en: "In the nick of time", th: "ทันเวลาอย่างหวุดหวิด", exEn: "We caught the train in the nick of time.", exTh: "เรารถไฟทันเวลาอย่างหวุดหวิด" },
+      { id: 80, cat: "6. Time and Frequency – เวลาและความถี่", en: "At the eleventh hour", th: "ในนาทีสุดท้าย", exEn: "They submitted the form at the eleventh hour.", exTh: "พวกเขาส่งแบบฟอร์มในนาทีสุดท้าย" },
+      { id: 81, cat: "6. Time and Frequency – เวลาและความถี่", en: "In no time", th: "ในเวลาอันรวดเร็ว", exEn: "With practice, you'll finish this in no time.", exTh: "พอฝึกฝน เดี๋ยวคุณก็ทำสิ่งนี้เสร็จในเวลาอันรวดเร็ว" },
+      { id: 82, cat: "6. Time and Frequency – เวลาและความถี่", en: "Time flies.", th: "เวลาผ่านไปอย่างรวดเร็ว", exEn: "Time flies when you're having fun with friends.", exTh: "เวลาผ่านไปอย่างรวดเร็วเวลาที่ได้สนุกกับเพื่อน ๆ" },
+      { id: 83, cat: "6. Time and Frequency – เวลาและความถี่", en: "Call it a day", th: "หยุดทำงานสำหรับวันนี้", exEn: "We've done enough for today—let's call it a day.", exTh: "วันนี้ทำมามากพอแล้ว หยุดทำงานสำหรับวันนี้กันเถอะ" },
+      { id: 84, cat: "6. Time and Frequency – เวลาและความถี่", en: "Kill time", th: "ทำบางอย่างเพื่อฆ่าเวลา", exEn: "I listened to podcasts to kill time while waiting.", exTh: "ฉันฟังพอดแคสต์เพื่อฆ่าเวลาระหว่างรอ" },
+      { id: 85, cat: "6. Time and Frequency – เวลาและความถี่", en: "Better late than never.", th: "มาช้าดีกว่าไม่มา", exEn: "You finally joined the study group—better late than never!", exTh: "ในที่สุดคุณก็เข้ากลุ่มติวแล้ว มาช้าดีกว่าไม่มานะ!" },
+      { id: 86, cat: "6. Time and Frequency – เวลาและความถี่", en: "Sooner or later", th: "ไม่ช้าก็เร็ว", exEn: "Sooner or later, everyone has to learn time management.", exTh: "ไม่ช้าก็เร็ว ทุกคนก็ต้องเรียนรู้การบริหารเวลา" },
+      { id: 87, cat: "6. Time and Frequency – เวลาและความถี่", en: "In the long run", th: "ในระยะยาว", exEn: "Consistent daily review pays off in the long run.", exTh: "การทบทวนทุกวันอย่างสม่ำเสมอให้ผลดีในระยะยาว" },
+      { id: 88, cat: "6. Time and Frequency – เวลาและความถี่", en: "For the time being", th: "ในขณะนี้ / เป็นการชั่วคราว", exEn: "We'll use this room for the time being.", exTh: "เราจะใช้ห้องนี้ในขณะนี้ / เป็นการชั่วคราวก่อน" },
+      { id: 89, cat: "6. Time and Frequency – เวลาและความถี่", en: "At the drop of a hat", th: "ทันทีโดยไม่ลังเล", exEn: "She can pack her bag and leave at the drop of a hat.", exTh: "เธอสามารถเก็บกระเป๋าและออกเดินทางได้ทันทีโดยไม่ลังเล" },
+      { id: 90, cat: "6. Time and Frequency – เวลาและความถี่", en: "Against the clock", th: "แข่งกับเวลา", exEn: "We were racing against the clock to beat the deadline.", exTh: "เรากำลังแข่งกับเวลาเพื่อให้ทันเส้นตาย" },
+
+      // 7. Money and Business
+      { id: 91, cat: "7. Money and Business – เงินและธุรกิจ", en: "Cost an arm and a leg", th: "มีราคาแพงมาก", exEn: "That flagship camera costs an arm and a leg.", exTh: "กล้องรุ่นเรือธงตัวนั้นมีราคาแพงมาก" },
+      { id: 92, cat: "7. Money and Business – เงินและธุรกิจ", en: "Break the bank", th: "ใช้เงินมากจนเกินกำลัง", exEn: "A simple weekend trip won't break the bank.", exTh: "ทริปสั้น ๆ สุดสัปดาห์คงไม่ถึงขั้นใช้เงินมากจนเกินกำลัง" },
+      { id: 93, cat: "7. Money and Business – เงินและธุรกิจ", en: "Make ends meet", th: "หาเงินให้พอกับค่าใช้จ่าย", exEn: "Rising prices make it harder for some families to make ends meet.", exTh: "ราคาสินค้าที่สูงขึ้นทำให้บางครอบครัวหาเงินให้พอกับค่าใช้จ่ายได้ยากขึ้น" },
+      { id: 94, cat: "7. Money and Business – เงินและธุรกิจ", en: "Be on a shoestring budget", th: "มีงบประมาณจำกัดมาก", exEn: "We organized the event while on a shoestring budget.", exTh: "เราจัดงานนี้ในขณะที่งบประมาณจำกัดมาก" },
+      { id: 95, cat: "7. Money and Business – เงินและธุรกิจ", en: "Tighten one's belt", th: "ประหยัดค่าใช้จ่าย", exEn: "After the holiday, we need to tighten our belt.", exTh: "หลังวันหยุด เราต้องประหยัดค่าใช้จ่ายกันหน่อย" },
+      { id: 96, cat: "7. Money and Business – เงินและธุรกิจ", en: "Save for a rainy day", th: "เก็บเงินไว้ใช้ยามจำเป็น", exEn: "It's smart to save a little money for a rainy day.", exTh: "การเก็บเงินเล็กน้อยไว้ใช้ยามจำเป็นเป็นเรื่องฉลาด" },
+      { id: 97, cat: "7. Money and Business – เงินและธุรกิจ", en: "Foot the bill", th: "รับผิดชอบจ่ายค่าใช้จ่าย", exEn: "The company agreed to foot the bill for training.", exTh: "บริษัทตกลงรับผิดชอบจ่ายค่าใช้จ่ายสำหรับการอบรม" },
+      { id: 98, cat: "7. Money and Business – เงินและธุรกิจ", en: "Go Dutch", th: "ต่างคนต่างจ่ายในส่วนของตน", exEn: "Let's go Dutch at the cafe so everyone pays for their own drink.", exTh: "ไปคาเฟ่แบบต่างคนต่างจ่ายในส่วนของตนกันเถอะ" },
+      { id: 99, cat: "7. Money and Business – เงินและธุรกิจ", en: "Be worth every penny", th: "คุ้มค่ากับเงินที่จ่ายไป", exEn: "The reference book was worth every penny.", exTh: "หนังสืออ้างอิงเล่มนั้นคุ้มค่ากับเงินที่จ่ายไป" },
+      { id: 100, cat: "7. Money and Business – เงินและธุรกิจ", en: "Get one's money's worth", th: "รับสิ่งที่คุ้มค่ากับเงินที่เสียไป", exEn: "With all the features included, you get your money's worth.", exTh: "ด้วยฟีเจอร์ที่ให้มาทั้งหมด คุณจะได้รับสิ่งที่คุ้มค่ากับเงินที่เสียไป" },
+      { id: 101, cat: "7. Money and Business – เงินและธุรกิจ", en: "Bring home the bacon", th: "หาเงินมาเลี้ยงครอบครัว", exEn: "Both parents work hard to bring home the bacon.", exTh: "พ่อแม่ทั้งสองคนทำงานหนักเพื่อหาเงินมาเลี้ยงครอบครัว" },
+      { id: 102, cat: "7. Money and Business – เงินและธุรกิจ", en: "Be in the red", th: "ขาดทุนหรือเป็นหนี้", exEn: "The shop was in the red during its first two months.", exTh: "ร้านค้าขาดทุนหรือเป็นหนี้ในช่วงสองเดือนแรก" },
+      { id: 103, cat: "7. Money and Business – เงินและธุรกิจ", en: "Be in the black", th: "มีผลกำไร", exEn: "After cutting waste, the project is finally in the black.", exTh: "หลังจากลดของเสีย โครงการก็มีผลกำไรเสียที" },
+      { id: 104, cat: "7. Money and Business – เงินและธุรกิจ", en: "Pay through the nose", th: "จ่ายเงินแพงเกินควร", exEn: "Buying tickets at the last minute made us pay through the nose.", exTh: "การซื้อตั๋วในนาทีสุดท้ายทำให้เราจ่ายเงินแพงเกินควร" },
+      { id: 105, cat: "7. Money and Business – เงินและธุรกิจ", en: "Money down the drain", th: "เงินที่เสียไปโดยเปล่าประโยชน์", exEn: "Buying an app you never open is money down the drain.", exTh: "การซื้อแอปที่ไม่เคยเปิดใช้เลยคือเงินที่เสียไปโดยเปล่าประโยชน์" },
+
+      // 8. Relationships and Social Situations
+      { id: 106, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Get along like a house on fire", th: "เข้ากันได้ดีมาก", exEn: "The new teammates got along like a house on fire.", exTh: "เพื่อนร่วมทีมคนใหม่เข้ากันได้ดีมาก" },
+      { id: 107, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Hit it off", th: "ถูกคอกันตั้งแต่แรกพบ", exEn: "They met at orientation and hit it off right away.", exTh: "พวกเขาเจอกันตอนปฐมนิเทศและถูกคอกันตั้งแต่แรกพบ" },
+      { id: 108, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Be through thick and thin", th: "อยู่เคียงข้างกันทั้งยามดีและร้าย", exEn: "True friends stay by your side through thick and thin.", exTh: "เพื่อนแท้จะอยู่เคียงข้างกันทั้งยามดีและร้าย" },
+      { id: 109, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Give someone the cold shoulder", th: "แสดงท่าทีเย็นชา ไม่สนใจ", exEn: "He gave me the cold shoulder after our disagreement.", exTh: "เขาแสดงท่าทีเย็นชาไม่สนใจฉันหลังจากที่เราไม่เห็นด้วยกัน" },
+      { id: 110, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Turn a blind eye", th: "แกล้งทำเป็นไม่เห็น", exEn: "The supervisor couldn't turn a blind eye to safety issues.", exTh: "หัวหน้างานไม่อาจแกล้งทำเป็นไม่เห็นประเด็นความปลอดภัยได้" },
+      { id: 111, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Turn a deaf ear", th: "แกล้งทำเป็นไม่ได้ยินหรือไม่รับฟัง", exEn: "Don't turn a deaf ear to helpful feedback.", exTh: "อย่าแกล้งทำเป็นไม่ได้ยินหรือไม่รับฟังคำติชมที่เป็นประโยชน์" },
+      { id: 112, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Give someone a hand", th: "ช่วยเหลือใครบางคน", exEn: "Can you give me a hand carrying these boxes?", exTh: "ช่วยฉันยกกล่องพวกนี้หน่อยได้ไหม" },
+      { id: 113, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Be a shoulder to cry on", th: "เป็นที่พึ่งทางใจ", exEn: "She was always a shoulder to cry on when I felt stressed.", exTh: "เธอเป็นที่พึ่งทางใจให้ฉันเสมอเวลาที่ฉันเครียด" },
+      { id: 114, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Bury the hatchet", th: "ยุติความขัดแย้งและคืนดีกัน", exEn: "After talking openly, they decided to bury the hatchet.", exTh: "หลังจากคุยกันอย่างเปิดใจ พวกเขาก็ตัดสินใจยุติความขัดแย้งและคืนดีกัน" },
+      { id: 115, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Clear the air", th: "พูดคุยเพื่อขจัดความเข้าใจผิด", exEn: "We had a short chat to clear the air.", exTh: "เราคุยสั้น ๆ เพื่อขจัดความเข้าใจผิด" },
+      { id: 116, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Rub someone the wrong way", th: "ทำให้ใครบางคนไม่พอใจ", exEn: "His sarcastic tone rubbed a few members the wrong way.", exTh: "น้ำเสียงประชดประชันของเขาทำให้สมาชิกบางคนไม่พอใจ" },
+      { id: 117, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Get off on the wrong foot", th: "เริ่มต้นความสัมพันธ์หรือกิจกรรมได้ไม่ดี", exEn: "The project got off on the wrong foot due to miscommunication.", exTh: "โครงการเริ่มต้นได้ไม่ดีเพราะการสื่อสารคลาดเคลื่อน" },
+      { id: 118, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Meet someone halfway", th: "ประนีประนอมกัน", exEn: "To reach an agreement quickly, both sides met halfway.", exTh: "เพื่อให้ตกลงกันได้เร็ว ทั้งสองฝ่ายจึงประนีประนอมกัน" },
+      { id: 119, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Give someone the benefit of the doubt", th: "ให้โอกาสเชื่อว่าผู้อื่นไม่ได้ทำผิด", exEn: "Let's give him the benefit of the doubt until we know the facts.", exTh: "ให้โอกาสเชื่อว่าเขาไม่ได้ทำผิดไปก่อนจนกว่าเราจะรู้ข้อเท็จจริง" },
+      { id: 120, cat: "8. Relationships and Social Situations – ความสัมพันธ์และสังคม", en: "Put oneself in someone else's shoes", th: "เอาใจเขามาใส่ใจเรา", exEn: "Try putting yourself in her shoes before judging.", exTh: "ลองเอาใจเขามาใส่ใจเราก่อนที่จะตัดสิน" },
+
+      // 9. Decisions and Opportunities
+      { id: 121, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Be on the fence", th: "ยังลังเล ตัดสินใจไม่ได้", exEn: "I'm still on the fence about which elective to pick.", exTh: "ฉันยังลังเลตัดสินใจไม่ได้ว่าจะเลือกวิชาเลือกตัวไหน" },
+      { id: 122, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Make up one's mind", th: "ตัดสินใจ", exEn: "Have you made up your mind about joining the contest?", exTh: "คุณตัดสินใจหรือยังว่าจะเข้าร่วมการแข่งขัน" },
+      { id: 123, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Sleep on it", th: "ขอเวลาคิดก่อนตัดสินใจ", exEn: "It's a big choice—take a day to sleep on it.", exTh: "มันเป็นตัวเลือกที่ใหญ่ ขอเวลาคิดก่อนตัดสินใจสักวันนะ" },
+      { id: 124, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Jump to conclusions", th: "ด่วนสรุปโดยไม่มีข้อมูลเพียงพอ", exEn: "Don't jump to conclusions before checking the data.", exTh: "อย่าด่วนสรุปก่อนตรวจสอบข้อมูลให้ครบ" },
+      { id: 125, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Miss the boat", th: "พลาดโอกาส", exEn: "Registration closed yesterday, so I missed the boat.", exTh: "ปิดรับสมัครไปเมื่อวานแล้ว ฉันเลยพลาดโอกาส" },
+      { id: 126, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Take the plunge", th: "ตัดสินใจลงมือทำสิ่งสำคัญหรือเสี่ยง", exEn: "After months of planning, she took the plunge and launched it.", exTh: "หลังจากวางแผนมาหลายเดือน เธอก็ตัดสินใจลงมือทำและเปิดตัวมัน" },
+      { id: 127, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Play it by ear", th: "ปรับเปลี่ยนตามสถานการณ์", exEn: "We don't have a fixed plan for tomorrow; we'll play it by ear.", exTh: "พรุ่งนี้เรายังไม่มีแผนตายตัว เดี๋ยวปรับเปลี่ยนตามสถานการณ์" },
+      { id: 128, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Keep one's options open", th: "เปิดโอกาสให้ตนเองมีหลายทางเลือก", exEn: "It's smart to keep your options open while researching.", exTh: "การเปิดโอกาสให้ตนเองมีหลายทางเลือกระหว่างหาข้อมูลเป็นเรื่องดี" },
+      { id: 129, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Put all one's eggs in one basket", th: "ฝากความหวังทั้งหมดไว้กับสิ่งเดียว", exEn: "Don't put all your eggs in one basket when applying.", exTh: "อย่าฝากความหวังทั้งหมดไว้กับสิ่งเดียวเวลาสมัคร" },
+      { id: 130, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Kill two birds with one stone", th: "ทำสิ่งเดียวแต่ได้ประโยชน์สองอย่าง", exEn: "Listening to English podcasts on the bus kills two birds with one stone.", exTh: "การฟังพอดแคสต์ภาษาอังกฤษบนรถเมล์เป็นการทำสิ่งเดียวแต่ได้ประโยชน์สองอย่าง" },
+      { id: 131, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Take a rain check", th: "ขอเลื่อนไปเป็นโอกาสหน้า", exEn: "I can't make it today—can I take a rain check?", exTh: "วันนี้ฉันไปไม่ได้ ขอเลื่อนไปเป็นโอกาสหน้าได้ไหม" },
+      { id: 132, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Be a long shot", th: "มีโอกาสสำเร็จน้อยมาก", exEn: "Winning with zero prep is a long shot.", exTh: "การชนะโดยไม่เตรียมตัวเลยเป็นเรื่องที่มีโอกาสสำเร็จน้อยมาก" },
+      { id: 133, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Be a double-edged sword", th: "มีทั้งข้อดีและข้อเสีย", exEn: "Social media can be a double-edged sword for students.", exTh: "โซเชียลมีเดียสามารถเป็นได้ทั้งข้อดีและข้อเสียสำหรับนักเรียน" },
+      { id: 134, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "The ball is in your court.", th: "ถึงคราวที่คุณต้องตัดสินใจหรือลงมือทำ", exEn: "I've sent the details—now the ball is in your court.", exTh: "ฉันส่งรายละเอียดไปแล้ว ตอนนี้ถึงคราวที่คุณต้องตัดสินใจหรือลงมือทำแล้ว" },
+      { id: 135, cat: "9. Decisions and Opportunities – การตัดสินใจและโอกาส", en: "Strike while the iron is hot.", th: "รีบคว้าโอกาสในเวลาที่เหมาะสม", exEn: "The topic is trending now, so strike while the iron is hot.", exTh: "หัวข้อนี้กำลังมาแรงตอนนี้ รีบคว้าโอกาสในเวลาที่เหมาะสมเลย" },
+
+      // 10. Common Idioms in Reading Comprehension
+      { id: 136, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "The tip of the iceberg", th: "ส่วนเล็ก ๆ ของปัญหาที่ใหญ่กว่ามาก", exEn: "The reported errors are just the tip of the iceberg.", exTh: "ข้อผิดพลาดที่รายงานออกมาเป็นเพียงส่วนเล็ก ๆ ของปัญหาที่ใหญ่กว่ามาก" },
+      { id: 137, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A drop in the ocean", th: "ปริมาณที่น้อยมากเมื่อเทียบกับสิ่งที่ต้องการ", exEn: "Ten minutes of practice is a drop in the ocean for mastery.", exTh: "การฝึกสิบนาทีเป็นปริมาณที่น้อยมากเมื่อเทียบกับสิ่งที่ต้องการเพื่อความเชี่ยวชาญ" },
+      { id: 138, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A far cry from", th: "แตกต่างจากอย่างมาก", exEn: "Today's computers are a far cry from early machines.", exTh: "คอมพิวเตอร์ยุคนี้แตกต่างจากเครื่องรุ่นแรก ๆ อย่างมาก" },
+      { id: 139, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A rule of thumb", th: "หลักเกณฑ์คร่าว ๆ จากประสบการณ์", exEn: "As a rule of thumb, read the passage once before answering.", exTh: "ตามหลักเกณฑ์คร่าว ๆ จากประสบการณ์ ให้อ่านบทความหนึ่งรอบก่อนตอบคำถาม" },
+      { id: 140, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A grey area", th: "เรื่องที่ไม่ชัดเจนหรือยากต่อการตัดสิน", exEn: "Fair use in digital media can sometimes be a grey area.", exTh: "การใช้งานที่เป็นธรรมในสื่อดิจิทัลบางครั้งอาจเป็นเรื่องที่ไม่ชัดเจนหรือยากต่อการตัดสิน" },
+      { id: 141, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A wake-up call", th: "เหตุการณ์ที่เตือนให้ตระหนักถึงปัญหา", exEn: "The low mock score was a wake-up call to change study habits.", exTh: "คะแนนสอบจำลองที่ต่ำเป็นเหตุการณ์ที่เตือนให้ตระหนักถึงปัญหาและเปลี่ยนนิสัยการอ่าน" },
+      { id: 142, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A game changer", th: "สิ่งที่เปลี่ยนแปลงสถานการณ์อย่างมาก", exEn: "Spaced repetition was a game changer for my vocabulary.", exTh: "การทบทวนแบบเว้นระยะเป็นสิ่งที่เปลี่ยนแปลงสถานการณ์อย่างมากสำหรับคลังคำศัพท์ของฉัน" },
+      { id: 143, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "A turning point", th: "จุดเปลี่ยนสำคัญ", exEn: "Joining the debate club marked a turning point in her confidence.", exTh: "การเข้าร่วมชมรมโต้วาทีเป็นจุดเปลี่ยนสำคัญในความมั่นใจของเธอ" },
+      { id: 144, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "The bigger picture", th: "ภาพรวมของสถานการณ์", exEn: "Zoom out and look at the bigger picture before reacting.", exTh: "ถอยออกมามองภาพรวมของสถานการณ์ก่อนที่จะตอบสนอง" },
+      { id: 145, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Under the radar", th: "โดยไม่เป็นที่สังเกต", exEn: "The small app grew steadily under the radar.", exTh: "แอปเล็ก ๆ ตัวนี้เติบโตอย่างต่อเนื่องโดยไม่เป็นที่สังเกต" },
+      { id: 146, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Out of the blue", th: "เกิดขึ้นอย่างไม่คาดคิด", exEn: "The pop quiz happened completely out of the blue.", exTh: "ควิซย่อยเกิดขึ้นอย่างไม่คาดคิดโดยสิ้นเชิง" },
+      { id: 147, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Out of the woods", th: "พ้นจากอันตรายหรือปัญหาแล้ว", exEn: "We're making progress, though we aren't out of the woods yet.", exTh: "เรากำลังคืบหน้า แม้จะยังไม่พ้นจากอันตรายหรือปัญหาแล้วก็ตาม" },
+      { id: 148, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Stand the test of time", th: "คงคุณค่าหรือประสิทธิภาพแม้เวลาผ่านไป", exEn: "Classic literature often stands the test of time.", exTh: "วรรณกรรมคลาสสิกมักคงคุณค่าหรือประสิทธิภาพแม้เวลาผ่านไป" },
+      { id: 149, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Take something for granted", th: "มองข้ามคุณค่า หรือคิดว่าเป็นสิ่งที่มีอยู่แน่นอน", exEn: "Don't take clean water and reliable power for granted.", exTh: "อย่ามองข้ามคุณค่าหรือคิดว่าเป็นสิ่งที่มีอยู่แน่นอนสำหรับน้ำสะอาดและไฟที่เสถียร" },
+      { id: 150, cat: "10. Common Idioms in Reading Comprehension – สำนวนสำหรับบทอ่าน", en: "Go hand in hand", th: "มีความสัมพันธ์หรือเกิดขึ้นควบคู่กัน", exEn: "Patience and steady practice go hand in hand.", exTh: "ความอดทนและการฝึกฝนอย่างสม่ำเสมอมีความสัมพันธ์หรือเกิดขึ้นควบคู่กัน" }
+    ];
+
+    const STORAGE_KEY = "idioms_set1_wrong_ids_v1";
+
+    let savedWrongIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let selectedCategory = "ALL";
+    let mode = "ALL"; // "ALL" | "WRONG_ONLY"
+    let queue = [];
+    let currentPos = 0;
+    let correctInRound = 0;
+    let wrongInRound = 0;
+    let answeredCurrent = false;
+    let currentChoices = [];
+    let lastSelectedId = null;
+
+    const appArea = document.getElementById("appArea");
+    const categorySelect = document.getElementById("categorySelect");
+    const reviewWrongBtn = document.getElementById("reviewWrongBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const qIndexText = document.getElementById("qIndexText");
+    const correctCountText = document.getElementById("correctCountText");
+    const wrongRoundText = document.getElementById("wrongRoundText");
+    const savedWrongText = document.getElementById("savedWrongText");
+    const progressFill = document.getElementById("progressFill");
+
+    function persistWrong() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedWrongIds]));
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function populateCategories() {
+      const cats = [...new Set(IDIOMS_DATA.map((item) => item.cat))];
+      cats.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+    }
+
+    function buildChoices(targetItem) {
+      const pool = IDIOMS_DATA.filter((item) => item.id !== targetItem.id);
+      const distractors = shuffle(pool).slice(0, 3);
+      return shuffle([targetItem, ...distractors]);
+    }
+
+    function startRound(targetMode = mode) {
+      mode = targetMode;
+      let baseList =
+        selectedCategory === "ALL"
+          ? [...IDIOMS_DATA]
+          : IDIOMS_DATA.filter((item) => item.cat === selectedCategory);
+
+      if (mode === "WRONG_ONLY") {
+        baseList = baseList.filter((item) => savedWrongIds.has(item.id));
+        if (baseList.length === 0) {
+          // If no wrong items in selected category, fall back to all saved wrong items
+          baseList = IDIOMS_DATA.filter((item) => savedWrongIds.has(item.id));
+        }
+      }
+
+      queue = shuffle(baseList);
+      currentPos = 0;
+      correctInRound = 0;
+      wrongInRound = 0;
+      answeredCurrent = false;
+      lastSelectedId = null;
+
+      if (queue.length > 0) {
+        currentChoices = buildChoices(queue[0]);
+      } else {
+        currentChoices = [];
+      }
+      render();
+    }
+
+    function updateHeaderStats() {
+      const total = queue.length;
+      const shownPos = total === 0 ? 0 : Math.min(currentPos + 1, total);
+      qIndexText.textContent = `${shownPos}/${total}`;
+      correctCountText.textContent = correctInRound;
+      wrongRoundText.textContent = wrongInRound;
+      savedWrongText.textContent = savedWrongIds.size;
+
+      reviewWrongBtn.textContent = `ทวนคำที่ตอบผิด (${savedWrongIds.size})`;
+      reviewWrongBtn.disabled = savedWrongIds.size === 0;
+
+      const pct = total === 0 ? 0 : Math.round((currentPos / total) * 100);
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function handleSelectChoice(choiceId) {
+      if (answeredCurrent || currentPos >= queue.length) return;
+      answeredCurrent = true;
+      lastSelectedId = choiceId;
+
+      const currentItem = queue[currentPos];
+      const isRight = choiceId === currentItem.id;
+
+      if (isRight) {
+        correctInRound += 1;
+        // If reviewing wrong words and user answers right, remove from wrong set
+        if (mode === "WRONG_ONLY") {
+          savedWrongIds.delete(currentItem.id);
+          persistWrong();
+        }
+      } else {
+        wrongInRound += 1;
+        savedWrongIds.add(currentItem.id);
+        persistWrong();
+      }
+      render();
+    }
+
+    function handleNext() {
+      if (currentPos + 1 < queue.length) {
+        currentPos += 1;
+        answeredCurrent = false;
+        lastSelectedId = null;
+        currentChoices = buildChoices(queue[currentPos]);
+        render();
+      } else {
+        currentPos = queue.length;
+        renderSummary();
+      }
+    }
+
+    function renderSummary() {
+      updateHeaderStats();
+      progressFill.style.width = "100%";
+
+      const total = queue.length;
+      const wrongItemsInRound = queue.filter(
+        (item) => savedWrongIds.has(item.id)
+      );
+
+      appArea.innerHTML = `
+        <div class="card summary-card">
+          <span class="badge">${mode === "WRONG_ONLY" ? "จบรอบทวนคำผิด" : "จบรอบครบทุกข้อ"}</span>
+          <div class="summary-score">${correctInRound} / ${total}</div>
+          <p class="idiom-hint">
+            ตอบถูก ${correctInRound} ข้อ · ผิดในรอบนี้ ${wrongInRound} ข้อ · ค้างทวนทั้งหมด ${savedWrongIds.size} ข้อ
+          </p>
+          <div class="top-actions" style="justify-content:center; margin-top:16px;">
+            ${
+              savedWrongIds.size > 0
+                ? `<button class="warn" id="summaryReviewWrong">ทวนเฉพาะคำที่ตอบผิด (${savedWrongIds.size})</button>`
+                : ""
+            }
+            <button class="primary" id="summaryRestartAll">เริ่มใหม่ทั้งหมด</button>
+          </div>
+
+          ${
+            wrongItemsInRound.length > 0
+              ? `
+            <div class="wrong-list">
+              <strong>คำที่เก็บไว้ทวนจากรอบนี้ (${wrongItemsInRound.length} คำ)</strong>
+              ${wrongItemsInRound
+                .map(
+                  (w) => `
+                <div class="wrong-item">
+                  <div><strong>#${w.id} ${w.en}</strong> — <span class="th">${w.th}</span></div>
+                  <div class="ex">"${w.exEn}" — ${w.exTh}</div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+              : `<div class="wrong-list" style="text-align:center; color:var(--success-text);"><strong>ยอดเยี่ยม! ไม่มีคำค้างทวนในชุดนี้แล้ว</strong></div>`
+          }
+        </div>
+      `;
+
+      const revBtn = document.getElementById("summaryReviewWrong");
+      if (revBtn) {
+        revBtn.addEventListener("click", () => startRound("WRONG_ONLY"));
+      }
+      document
+        .getElementById("summaryRestartAll")
+        .addEventListener("click", () => startRound("ALL"));
+    }
+
+    function render() {
+      updateHeaderStats();
+
+      if (queue.length === 0) {
+        appArea.innerHTML = `
+          <div class="card summary-card">
+            <p class="idiom-hint">ไม่มีคำศัพท์ในเงื่อนไขที่เลือก</p>
+            <button class="primary" onclick="location.reload()">กลับไปเริ่มใหม่ทั้งหมด</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentPos >= queue.length) {
+        renderSummary();
+        return;
+      }
+
+      const item = queue[currentPos];
+      const keys = ["A", "B", "C", "D"];
+      const isRight = answeredCurrent && lastSelectedId === item.id;
+
+      const choicesHtml = currentChoices
+        .map((ch, idx) => {
+          let cls = "choice-btn";
+          if (answeredCurrent) {
+            if (ch.id === item.id) {
+              cls += " correct";
+            } else if (ch.id === lastSelectedId && ch.id !== item.id) {
+              cls += " wrong";
+            }
+          }
+          return `
+            <button class="${cls}" data-id="${ch.id}" ${answeredCurrent ? "disabled" : ""}>
+              <span class="choice-key">${keys[idx]}.</span>
+              <span>${ch.th}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const feedbackHtml = answeredCurrent
+        ? `
+          <div class="feedback-box ${isRight ? "is-correct" : "is-wrong"}">
+            <div class="feedback-status">
+              ${
+                isRight
+                  ? `ถูกต้อง! (${item.en} = ${item.th})`
+                  : `ยังไม่ถูก — คำแปลที่ถูกต้องคือ: ${item.th}`
+              }
+            </div>
+            <div style="font-size:0.88rem; color:#475569;">
+              ${
+                isRight
+                  ? mode === "WRONG_ONLY"
+                    ? "นำคำนี้ออกจากรายการทวนคำผิดเรียบร้อยแล้ว"
+                    : "ไปต่อคำถัดไปได้เลย"
+                  : "บันทึกคำนี้ไว้ในรายการทวนคำผิดเรียบร้อยแล้ว"
+              }
+            </div>
+            <div class="example-block">
+              <div class="example-en">Example: "${item.exEn}"</div>
+              <div class="example-th">แปล: ${item.exTh}</div>
+            </div>
+          </div>
+        `
+        : "";
+
+      appArea.innerHTML = `
+        <div class="card">
+          <div class="badge-row">
+            <span class="badge">${item.cat}</span>
+            <span class="badge">${mode === "WRONG_ONLY" ? "โหมดทวนคำผิด" : "โหมดฝึกครบทุกคำ"} · #${item.id}</span>
+          </div>
+          <div class="idiom-title">${item.en}</div>
+          <div class="idiom-hint">เลือกความหมายภาษาไทยที่ตรงกับสำนวนนี้</div>
+
+          <div class="choices">${choicesHtml}</div>
+          ${feedbackHtml}
+
+          <div class="card-footer">
+            <span style="font-size:0.85rem; color:var(--muted);">
+              ${answeredCurrent ? "กดปุ่มถัดไปเพื่อทำข้อต่อไป" : "เลือก 1 ตัวเลือก"}
+            </span>
+            <button class="primary" id="nextBtn" ${answeredCurrent ? "" : "disabled"}>
+              ${currentPos + 1 < queue.length ? "ข้อถัดไป →" : "ดูสรุปผล"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      appArea.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleSelectChoice(Number(btn.dataset.id));
+        });
+      });
+
+      const nextBtn = document.getElementById("nextBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", handleNext);
+      }
+    }
+
+    categorySelect.addEventListener("change", (e) => {
+      selectedCategory = e.target.value;
+      startRound("ALL");
+    });
+
+    reviewWrongBtn.addEventListener("click", () => {
+      if (savedWrongIds.size > 0) {
+        startRound("WRONG_ONLY");
+      }
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      savedWrongIds.clear();
+      persistWrong();
+      selectedCategory = "ALL";
+      categorySelect.value = "ALL";
+      startRound("ALL");
+    });
+
+    populateCategories();
+    startRound("ALL");
+  </script>
+</body>
+</html>
